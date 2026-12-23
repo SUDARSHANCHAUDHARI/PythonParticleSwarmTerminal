@@ -299,7 +299,7 @@ def status(sim,fps):
 
 def ansi_frame(sim,view,fps=30):
     pix=render_rgb(sim,view); out=[]
-    out.extend(status(sim,fps))
+    out.extend(line[:view.pw] for line in status(sim,fps))
     for y in range(0,view.ph,2):
         row=[]
         for x in range(view.pw):
@@ -310,7 +310,7 @@ def ansi_frame(sim,view,fps=30):
 
 
 def plain_frame(sim,view):
-    pix=render_rgb(sim,view); out=status(sim,30)
+    pix=render_rgb(sim,view); out=[line[:view.pw] for line in status(sim,30)]
     for y in range(0,view.ph,2):
         row=[]
         for x in range(view.pw):
