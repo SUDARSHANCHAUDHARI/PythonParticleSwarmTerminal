@@ -31,7 +31,7 @@ The scene follows terminal size. Quit with `Q`, `Esc` or `Ctrl-C`; the terminal 
 
 ## Keys
 
-- `I`: enter word mode; type letters, then `Enter` to apply. `Backspace` deletes; word mode ends on `Enter`; `Q` and `Esc` still quit. `Tab` toggles the settings panel.
+- `I`: enter word mode; type letters, then `Enter` to apply. `Backspace` deletes; word mode ends on `Enter`; `Q` and `Esc` still quit.
 - `Up` / `Down`: Flow +/- 0.05, clamped to 0..2.
 - `Right` / `Left`: Pull +/- 0.5, clamped to 1..20.
 - `[` / `]`: Brush +/- 0.05, clamped to 0.3..3.
@@ -45,7 +45,7 @@ The scene follows terminal size. Quit with `Q`, `Esc` or `Ctrl-C`; the terminal 
 
 - `--seed N`: set the initial random seed.
 - `--word TEXT`: initial word, up to 14 characters; empty string gives smoke.
-- `--flow F`, `--pull P`, `--brush B`, `--point-size S`: initial panel values.
+- `--flow F`, `--pull P`, `--brush B`, `--point-size S`: initial values.
 - `--size 512|1024`: page particle texture setting.
 - `--at T`: print one plain-text frame at T seconds. `COLUMNS` and `LINES` set its dimensions.
 - `--selftest`, `--selftest-control`: known-answer checks; the control intentionally exits 1.
