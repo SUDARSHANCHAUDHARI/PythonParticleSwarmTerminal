@@ -185,7 +185,7 @@ class Sim:
             self.vel.append([0.0,0.0,0.0])
         self.form=0.0; self.flow=DEFAULT_FLOW; self.pull=DEFAULT_PULL; self.brush=DEFAULT_BRUSH
         self.point_size=DEFAULT_POINT_SIZE; self.mouse=[99.0,99.0]; self.mouse_on=0.0; self.time=0.0
-        self.word=word; self.has_word=False; self.paused=False; self.typing=False; self.panel=False
+        self.word=word; self.has_word=False; self.paused=False; self.typing=False
         self.vis_w=2*CAMERA_Z*math.tan(math.radians(FOV/2))*1.5
         self.vis_h=2*CAMERA_Z*math.tan(math.radians(FOV/2))
         self.apply_word()
@@ -390,7 +390,6 @@ def controls(sim,keys,view):
             elif len(k)==1 and k.isprintable() and len(sim.word)<WORD_MAX:sim.word+=k
             continue
         if k==' ': sim.paused=not sim.paused
-        elif k=='TAB':sim.panel=not sim.panel
         elif k in ('i','I'):sim.typing=True
         elif k=='UP':sim.flow=min(2,sim.flow+0.05)
         elif k=='DOWN':sim.flow=max(0,sim.flow-0.05)
