@@ -405,6 +405,7 @@ def controls(sim,keys,view):
 
 def run_live(sim):
     global _SUSPEND
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
     state=enter(); old_handler=signal.signal(signal.SIGTSTP,on_tstp) if hasattr(signal,'SIGTSTP') else None
     last=time.monotonic(); frames=0; fps=30; view=View(shutil.get_terminal_size((80,24)).columns,shutil.get_terminal_size((80,24)).lines)
     try:
